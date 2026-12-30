@@ -1,0 +1,70 @@
+{
+  "id": "outlook-mail",
+  "name": "Outlook 邮件",
+  "version": "0.1.0",
+  "main": "index.ts",
+  "summary": "搜索、阅读、发送和回复当前用户的 Outlook 邮件",
+  "configSchema": {
+    "scope": "agent",
+    "fields": [
+      {
+        "key": "authMode",
+        "label": "使用方式（不选时按企业统一授权）",
+        "type": "select",
+        "required": false,
+        "default": "company",
+        "options": [
+          { "value": "company", "label": "企业统一授权：管理员填一次" },
+          { "value": "personal", "label": "个人授权：每人用自己的刷新令牌" }
+        ]
+      },
+      {
+        "key": "tenantId",
+        "label": "租户 ID（Directory ID）",
+        "type": "text",
+        "required": true,
+        "placeholder": "00000000-0000-0000-0000-000000000000",
+        "validation": { "pattern": "^[A-Za-z0-9.-]+$", "message": "只能包含字母、数字、点和中划线" }
+      },
+      {
+        "key": "clientId",
+        "label": "应用程序 ID（Client ID）",
+        "type": "text",
+        "required": true,
+        "placeholder": "00000000-0000-0000-0000-000000000000"
+      },
+      {
+        "key": "clientSecret",
+        "label": "客户端密码（企业统一授权必填）",
+        "type": "secret",
+        "required": false,
+        "placeholder": "填密码的“值”，不是“机密 ID”",
+        "dependsOn": { "key": "authMode", "value": "company" }
+      },
+      {
+        "key": "accountMap",
+        "label": "账号对照表（企业统一授权，登录名就是邮箱时不填）",
+        "type": "text",
+        "required": false,
+        "placeholder": "admin=zhang.san@example.com,lisi=li.si@example.com",
+        "dependsOn": { "key": "authMode", "value": "company" }
+      },
+      {
+        "key": "refreshToken",
+        "label": "刷新令牌（个人授权必填）",
+        "type": "secret",
+        "required": false,
+        "placeholder": "用 scripts/get-refresh-token.mjs 取得",
+        "dependsOn": { "key": "authMode", "value": "personal" }
+      },
+      {
+        "key": "allowedUsers",
+        "label": "允许使用的登录名（个人授权必填，逗号分开）",
+        "type": "text",
+        "required": false,
+        "placeholder": "填自己的 BetterBuddy 登录名",
+        "dependsOn": { "key": "authMode", "value": "personal" }
+      }
+    ]
+  }
+}
